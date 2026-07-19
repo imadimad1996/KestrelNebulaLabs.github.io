@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="KestrelNebula Labs is the Android portfolio of Imad Kaoubaa, showcasing tools, scanner utilities, GPS helpers, and arcade game concepts with clear public support resources."
+  />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0a1220" />
+  <meta property="og:title" content="KestrelNebula Labs | Android Apps Portfolio" />
+  <meta
+    property="og:description"
+    content="Explore the Android portfolio of Imad Kaoubaa with a featured app showcase, support resources, and public privacy links."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://imadimad1996.github.io/" />
+  <meta property="og:image" content="https://imadimad1996.github.io/assets/branding/og-image.png" />
+  <meta property="og:image:alt" content="KestrelNebula Labs logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="KestrelNebula Labs | Android Apps Portfolio" />
+  <meta
+    name="twitter:description"
+    content="Imad Kaoubaa presents Android tools, app concepts, and games through a clear public portfolio."
+  />
+  <meta name="twitter:image" content="https://imadimad1996.github.io/assets/branding/og-image.png" />
+  <link rel="canonical" href="https://imadimad1996.github.io/" />
+  <link rel="icon" href="/assets/branding/favicon.ico?v=20260329c" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/branding/favicon-32x32.png?v=20260329c" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/branding/favicon-16x16.png?v=20260329c" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/branding/apple-touch-icon.png?v=20260329c" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <title>KestrelNebula Labs | Android Apps Portfolio</title>
+  <style>
+    :root {
+      --bg: #09101a;
+      --bg-deep: #070d15;
+      --panel: rgba(15, 24, 38, 0.82);
+      --panel-strong: rgba(16, 28, 46, 0.95);
+      --line: rgba(255, 255, 255, 0.1);
+      --text: #edf5ff;
+      --muted: #a6b8cc;
+      --accent: #73f3ff;
+      --accent-2: #7effb9;
+      --accent-3: #ffd479;
+      --focus: #91d2ff;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --container: min(1560px, calc(100vw - 2rem));
+      --spotlight: rgba(115, 243, 255, 0.24);
+      --spotlight-soft: rgba(126, 255, 185, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Source Sans 3", sans-serif;
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at top left, rgba(115, 243, 255, 0.18), transparent 24%),
+        radial-gradient(circle at top right, rgba(126, 255, 185, 0.14), transparent 20%),
+        linear-gradient(180deg, #09101a 0%, #0b1523 48%, #070d15 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 94%);
+      z-index: -1;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -3rem;
+      left: 1rem;
+      z-index: 20;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      background: var(--accent-3);
+      color: #07101a;
+      font-weight: 700;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .container {
+      width: var(--container);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 13, 21, 0.78);
+      backdrop-filter: blur(18px);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.9rem;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 2.9rem;
+      height: 2.9rem;
+      display: block;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26);
+      flex: 0 0 auto;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 0.08rem;
+      min-width: 0;
+    }
+
+    .brand-copy strong,
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    .brand-copy strong {
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-copy span {
+      color: var(--muted);
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: var(--muted);
+      align-items: center;
+    }
+
+    .nav-links a {
+      padding: 0.3rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-links a,
+    .hero p,
+    .section-head p,
+    .showcase-summary,
+    .showcase-note,
+    .library-card p,
+    .resource-card p,
+    .support-panel p,
+    .support-list span,
+    .contact-list span,
+    .ghost-link,
+    .button {
+      overflow-wrap: anywhere;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    main {
+      display: block;
+    }
+
+    section {
+      padding: 0 0 4.5rem;
+    }
+
+    .hero {
+      padding: 5rem 0 4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .hero-copy {
+      max-width: 420px;
+      padding-top: 0.35rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.5rem 0.85rem;
+      margin-bottom: 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(115, 243, 255, 0.22);
+      background: rgba(115, 243, 255, 0.08);
+      color: #d3fbff;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-size: clamp(3rem, 7vw, 6rem);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      max-width: 10.5ch;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 62ch;
+      font-size: 1.12rem;
+      color: #d4e0ee;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.6rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3.25rem;
+      padding: 0.82rem 1.18rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      font-weight: 700;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button.primary {
+      color: #06101a;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      box-shadow: 0 14px 28px rgba(115, 243, 255, 0.2);
+    }
+
+    .button.secondary {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .hero-stack,
+    .signal-card,
+    .featured-shell,
+    .resource-card,
+    .showcase-shell,
+    .showcase-copy,
+    .library-card,
+    .support-panel,
+    .note-panel {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(18, 29, 46, 0.92), rgba(11, 19, 31, 0.92));
+      box-shadow: var(--shadow);
+    }
+
+    .hero-stack {
+      width: min(100%, 1104px);
+      display: grid;
+      gap: 0;
+      padding: 0;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      position: relative;
+      isolation: isolate;
+      margin-left: 0;
+      justify-self: end;
+    }
+
+    .hero-stack::before {
+      content: "";
+      position: absolute;
+      inset: auto auto 25% -8%;
+      width: 65%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--spotlight);
+      filter: blur(42px);
+      z-index: -1;
+    }
+
+    .hero-brand {
+      width: 100%;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      border: none;
+    }
+
+    .hero-logo {
+      width: 100%;
+      max-width: 1104px;
+      height: auto;
+      display: block;
+      margin: 0;
+      border-radius: 0;
+    }
+
+    .hero-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.8rem;
+      padding: 1rem;
+    }
+
+    .mini-card {
+      min-height: 10rem;
+      padding: 1rem;
+      border-radius: 1.3rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .mini-card span {
+      display: inline-flex;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #d8eff3;
+      font-size: 0.85rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .mini-card p {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .signal-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .signal-card {
+      padding: 1.2rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .signal-card strong {
+      display: block;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.45rem;
+      margin-bottom: 0.28rem;
+    }
+
+    .signal-card span {
+      color: var(--muted);
+    }
+
+    .signal-card .signal-label {
+      display: inline-flex;
+      margin-bottom: 0.8rem;
+      padding: 0.32rem 0.64rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #d8fcff;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .signal-detail {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.8fr);
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1.4rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .featured-shell {
+      padding: 1rem;
+      border-radius: var(--radius-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-visual {
+      position: relative;
+      min-height: 28rem;
+      overflow: hidden;
+      border-radius: 1.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015)),
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 26%),
+        #0b1320;
+    }
+
+    .featured-visual img,
+    .featured-placeholder {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .featured-visual img {
+      object-fit: cover;
+    }
+
+    .featured-placeholder {
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background:
+        radial-gradient(circle at top left, rgba(115, 243, 255, 0.22), transparent 26%),
+        linear-gradient(135deg, #10243b, #0b1320 68%);
+    }
+
+    .featured-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      background: linear-gradient(180deg, transparent, rgba(7, 13, 21, 0.9) 58%);
+    }
+
+    .featured-copy {
+      padding: 1.4rem;
+      border-radius: 1.7rem;
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .featured-kicker {
+      color: #dcfbff;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .featured-copy h3 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .featured-summary {
+      margin: 0;
+      color: #d4e0ee;
+      font-size: 1.05rem;
+    }
+
+    .featured-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .featured-stat {
+      padding: 0.95rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .featured-stat span {
+      display: block;
+      margin-bottom: 0.22rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .featured-stat strong {
+      display: block;
+      font-size: 0.98rem;
+      line-height: 1.4;
+    }
+
+    .featured-points {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .featured-point {
+      padding: 1rem 1.05rem;
+      border-radius: 1.2rem;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.02)),
+        rgba(10, 18, 32, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .featured-point strong {
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .featured-point p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .featured-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .showcase-shell {
+      padding: 1rem;
+      border-radius: var(--radius-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+      overflow-anchor: none;
+    }
+
+    .showcase-shell::before,
+    .showcase-shell::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .showcase-shell::before {
+      width: 30rem;
+      height: 30rem;
+      top: -20%;
+      left: -12%;
+      background: var(--spotlight);
+      filter: blur(42px);
+    }
+
+    .showcase-shell::after {
+      width: 18rem;
+      height: 18rem;
+      right: -8%;
+      bottom: -14%;
+      background: var(--spotlight-soft);
+      filter: blur(36px);
+    }
+
+    .showcase-stage,
+    .showcase-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .showcase-stage {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .showcase-media {
+      position: relative;
+      min-height: 34rem;
+      overflow: hidden;
+      border-radius: 1.7rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015)),
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 26%),
+        #0b1320;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+
+    .showcase-media.is-transitioning {
+      border-color: rgba(115, 243, 255, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 0 0 1px rgba(115, 243, 255, 0.08);
+    }
+
+    .showcase-visual {
+      width: 100%;
+      height: 100%;
+      transition:
+        filter 0.46s ease,
+        opacity 0.46s ease,
+        transform 0.46s ease;
+      will-change: filter, opacity, transform;
+      filter: saturate(1.04) contrast(1.03) brightness(0.97);
+    }
+
+    .showcase-media.is-transitioning .showcase-visual {
+      opacity: 0.8;
+      filter: saturate(0.82) contrast(0.92) brightness(0.84) blur(1.4px);
+      transform: scale(0.992);
+    }
+
+    .showcase-visual img,
+    .showcase-media img,
+    .showcase-placeholder {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .showcase-media img {
+      object-fit: cover;
+    }
+
+    .showcase-placeholder {
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background:
+        radial-gradient(circle at top left, rgba(115, 243, 255, 0.22), transparent 26%),
+        linear-gradient(135deg, #10243b, #0b1320 68%);
+    }
+
+    .placeholder-mark {
+      width: clamp(7rem, 18vw, 11rem);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border-radius: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      color: #d8fcff;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+    }
+
+    .showcase-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      background: linear-gradient(180deg, transparent, rgba(7, 13, 21, 0.88) 52%);
+    }
+
+    .showcase-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(10, 18, 32, 0.62);
+      color: #e5fbff;
+      font-size: 0.9rem;
+    }
+
+    .showcase-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: inline-flex;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .icon-button {
+      width: 3rem;
+      height: 3rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.045);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .pause-button {
+      width: auto;
+      min-width: 5.4rem;
+      padding: 0 0.95rem;
+      font-weight: 600;
+    }
+
+    .pause-button[aria-pressed="true"] {
+      border-color: rgba(115, 243, 255, 0.35);
+      background: rgba(115, 243, 255, 0.1);
+    }
+
+    .pause-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.58;
+      transform: none;
+    }
+
+    .icon-button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(115, 243, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .progress {
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .thumb-rail {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(7.8rem, 1fr);
+      gap: 0.8rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scrollbar-width: thin;
+    }
+
+    .thumb {
+      position: relative;
+      min-height: 6.6rem;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 1.1rem;
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .thumb:hover {
+      transform: translateY(-2px);
+    }
+
+    .thumb[aria-pressed="true"] {
+      border-color: rgba(115, 243, 255, 0.45);
+      box-shadow: 0 0 0 1px rgba(115, 243, 255, 0.2);
+    }
+
+    .thumb img,
+    .thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: filter 0.24s ease, opacity 0.24s ease, transform 0.24s ease;
+      filter: saturate(0.82) contrast(0.96) brightness(0.82);
+      opacity: 0.9;
+    }
+
+    .thumb:hover img,
+    .thumb:hover .thumb-placeholder,
+    .thumb[aria-pressed="true"] img,
+    .thumb[aria-pressed="true"] .thumb-placeholder {
+      filter: none;
+      opacity: 1;
+      transform: scale(1.01);
+    }
+
+    .thumb-placeholder {
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #143357, #10243b);
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: #d8fcff;
+    }
+
+    .thumb span {
+      position: absolute;
+      left: 0.55rem;
+      right: 0.55rem;
+      bottom: 0.5rem;
+      display: block;
+      padding: 0.22rem 0.45rem;
+      border-radius: 0.7rem;
+      background: rgba(7, 13, 21, 0.72);
+      color: #effbff;
+      font-size: 0.84rem;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .showcase-copy {
+      padding: 1.4rem;
+      border-radius: 1.7rem;
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .showcase-copy h3 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .showcase-kicker {
+      color: #dcfbff;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .showcase-summary,
+    .showcase-note,
+    .showcase-link-note,
+    .resource-card p,
+    .support-panel p,
+    .library-card p,
+    .note-panel p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .showcase-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .meta-card {
+      padding: 0.95rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .meta-card span {
+      display: block;
+      margin-bottom: 0.22rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .meta-card strong {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .note-panel {
+      padding: 1rem 1.05rem;
+      border-radius: 1.2rem;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.02)),
+        rgba(10, 18, 32, 0.86);
+    }
+
+    .showcase-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+
+    .showcase-link-note {
+      font-size: 0.92rem;
+    }
+
+    .showcase-preview-link {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      color: inherit;
+    }
+
+    .showcase-preview-link:focus-visible {
+      outline: 2px solid rgba(115, 243, 255, 0.7);
+      outline-offset: -0.35rem;
+    }
+
+    .showcase-preview-pill {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      padding: 0.3rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(7, 13, 21, 0.72);
+      color: #effbff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      backdrop-filter: blur(12px);
+    }
+
+    .library-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .library-card {
+      padding: 1rem;
+      border-radius: var(--radius-lg);
+      display: grid;
+      gap: 0.95rem;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .library-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(115, 243, 255, 0.24);
+    }
+
+    .library-media {
+      width: 100%;
+      aspect-ratio: 1.35 / 1;
+      overflow: hidden;
+      border-radius: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .library-media img,
+    .library-placeholder {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .library-placeholder {
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #143357, #10243b);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #d8fcff;
+    }
+
+    .library-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: start;
+      flex-wrap: wrap;
+    }
+
+    .library-head h4 {
+      margin: 0 0 0.28rem;
+      font-size: 1.18rem;
+      line-height: 1.08;
+    }
+
+    .library-type {
+      color: #d8fcff;
+      font-size: 0.84rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .library-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      padding: 0.28rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .library-actions {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .library-links {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .ghost-link {
+      color: #d8fcff;
+      font-weight: 700;
+    }
+
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .resource-card,
+    .support-panel {
+      padding: 1.25rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .resource-card h3,
+    .support-panel h3 {
+      margin: 0 0 0.7rem;
+      font-size: 1.3rem;
+    }
+
+    .resource-card .button {
+      margin-top: 1rem;
+    }
+
+    .about-grid .resource-card p + p {
+      margin-top: 0.95rem;
+    }
+
+    .about-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .about-list li {
+      padding: 0.95rem 1rem;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.03);
+      display: grid;
+      gap: 0.28rem;
+    }
+
+    .about-list span {
+      color: var(--muted);
+    }
+
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .stack-list span {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #d8fcff;
+      font-size: 0.88rem;
+    }
+
+    .support-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+      gap: 1rem;
+    }
+
+    .support-list,
+    .contact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .support-list li,
+    .contact-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.88rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .support-list li:last-child,
+    .contact-list li:last-child {
+      border-bottom: none;
+    }
+
+    .support-list strong,
+    .contact-list strong {
+      color: var(--text);
+    }
+
+    .support-list span,
+    .contact-list span {
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .footer {
+      border-top: 1px solid var(--line);
+      padding: 1.5rem 0 2.6rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 1240px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stack {
+        width: 100%;
+        justify-self: stretch;
+      }
+
+      .hero-brand {
+        width: 100%;
+      }
+
+      .hero-logo {
+        width: min(100%, 1104px);
+        max-width: 100%;
+      }
+
+      .hero-grid {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .hero,
+      .featured-shell,
+      .showcase-shell,
+      .section-head,
+      .support-layout,
+      .signal-strip,
+      .resource-grid,
+      .library-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .showcase-meta {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .featured-meta {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .brand {
+        width: 100%;
+      }
+
+      .nav-links {
+        width: 100%;
+        gap: 0.7rem 0.95rem;
+      }
+
+      .hero {
+        padding-top: 3.7rem;
+      }
+
+      .hero-actions,
+      .showcase-controls,
+      .library-actions,
+      .footer-inner {
+        align-items: stretch;
+      }
+
+      .showcase-media {
+        min-height: 23rem;
+      }
+
+      .featured-visual {
+        min-height: 21rem;
+      }
+
+      .showcase-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .thumb-rail {
+        grid-auto-columns: minmax(6.4rem, 1fr);
+      }
+
+      .support-list li,
+      .contact-list li {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .support-list span,
+      .contact-list span {
+        text-align: left;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "KestrelNebula Labs",
+      "url": "https://imadimad1996.github.io/",
+      "email": "mailto:imadazizimad@gmail.com",
+      "logo": "https://imadimad1996.github.io/assets/branding/android-chrome-512x512.png",
+      "image": "https://imadimad1996.github.io/assets/branding/og-image.png",
+      "sameAs": [
+        "https://github.com/imadimad1996"
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Imad Kaoubaa"
+      },
+      "description": "Independent Android developer website by Imad Kaoubaa presenting tools, utilities, and game concepts."
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <div class="topbar">
+        <a class="brand" href="#top" aria-label="KestrelNebula Labs home">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/assets/branding/logo-mark.png" alt="" width="46" height="46" />
+          </span>
+          <span class="brand-copy">
+            <strong>KestrelNebula Labs</strong>
+            <span>Android portfolio, support, and publishing identity</span>
+          </span>
+        </a>
+        <nav aria-label="Primary">
+          <div class="nav-links">
+            <a href="#featured">Featured</a>
+            <a href="#showcase">Showcase</a>
+            <a href="#library">Library</a>
+            <a href="#about">About</a>
+            <a href="#resources">Resources</a>
+            <a href="#support">Support</a>
+            <a href="/privacy.html">Privacy</a>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="container">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Android apps • utilities • arcade concepts</p>
+          <h1 id="hero-title">Android apps, utilities, and game concepts by Imad Kaoubaa.</h1>
+          <p>
+            KestrelNebula Labs is the portfolio of Imad Kaoubaa, bringing together utility apps,
+            document tools, GPS helpers, and arcade-style concepts alongside the support and privacy
+            resources that belong around a public release.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#featured">View featured project</a>
+            <a class="button secondary" href="#showcase">Browse app showcase</a>
+          </div>
+        </div>
+
+        <aside class="hero-stack" aria-label="Studio summary">
+          <div class="hero-brand">
+            <img
+              class="hero-logo"
+              src="/assets/branding/hero-nexus-space-code.png"
+              alt="KestrelNebula Labs brand artwork"
+              width="1104"
+              height="960"
+            />
+          </div>
+          <div class="hero-grid">
+            <article class="mini-card">
+              <span>Focus</span>
+              <strong>Utilities and arcade concepts</strong>
+              <p>Conversion tools, scanner workflows, GPS helpers, and fast mobile game ideas.</p>
+            </article>
+            <article class="mini-card">
+              <span>Presentation</span>
+              <strong>Featured work and full library</strong>
+              <p>A featured project, rotating showcase, and full library make the portfolio easy to scan.</p>
+            </article>
+            <article class="mini-card">
+              <span>Trust</span>
+              <strong>Public release support</strong>
+              <p>Privacy, support, and app-ads resources are published from the same domain.</p>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <section id="proof" aria-labelledby="proof-title">
+        <div class="section-head">
+          <div>
+            <h2 id="proof-title">Portfolio Highlights</h2>
+          </div>
+          <p>
+            A quick snapshot of the portfolio across live store links, utilities, and game concepts.
+          </p>
+        </div>
+        <div class="signal-strip" id="proof-strip"></div>
+      </section>
+
+      <section id="featured" aria-labelledby="featured-title">
+        <div class="section-head">
+          <div>
+            <h2 id="featured-title">Featured Project</h2>
+          </div>
+          <p>
+            Scanelix Scanner & PDF Tools leads the portfolio as a utility project with a clear use
+            case and public release support.
+          </p>
+        </div>
+        <div class="featured-shell" id="featured-case-study"></div>
+      </section>
+
+      <section id="showcase" aria-labelledby="showcase-title">
+        <div class="section-head">
+          <div>
+            <h2 id="showcase-title">App Showcase</h2>
+          </div>
+          <p>
+            Browse selected apps one at a time. Use the showcase for a quick visual pass, then open
+            the full library below for the complete set of projects.
+          </p>
+        </div>
+
+        <div class="showcase-shell" id="showcase-shell">
+          <div class="showcase-stage">
+            <div class="showcase-media" id="showcase-media" aria-live="off"></div>
+            <div class="showcase-controls">
+              <div class="control-group">
+                <button class="icon-button" id="prev-app" type="button" aria-label="Show previous app">
+                  &#8592;
+                </button>
+                <button class="icon-button" id="next-app" type="button" aria-label="Show next app">
+                  &#8594;
+                </button>
+                <button class="icon-button pause-button" id="toggle-autoplay" type="button" aria-pressed="true" aria-label="Pause automatic showcase">
+                  Pause
+                </button>
+              </div>
+              <div class="progress" id="showcase-progress">1 / 14</div>
+            </div>
+            <div class="thumb-rail" id="thumb-rail" aria-label="App thumbnails"></div>
+          </div>
+
+          <aside class="showcase-copy">
+            <p class="showcase-kicker" id="showcase-type">Game concept</p>
+            <h3 id="showcase-name">GapDash: Ball Reflex</h3>
+            <p class="showcase-summary" id="showcase-summary"></p>
+            <div class="showcase-actions">
+              <a class="button primary" id="showcase-store-link" href="#" target="_blank" rel="noreferrer noopener" hidden>
+                Get on Google Play
+              </a>
+              <p class="showcase-link-note" id="showcase-link-note"></p>
+            </div>
+            <div class="showcase-meta">
+              <article class="meta-card">
+                <span>Format</span>
+                <strong id="showcase-format"></strong>
+              </article>
+              <article class="meta-card">
+                <span>Focus</span>
+                <strong id="showcase-focus"></strong>
+              </article>
+              <article class="meta-card">
+                <span>Status</span>
+                <strong id="showcase-status"></strong>
+              </article>
+              <article class="meta-card">
+                <span>Artwork</span>
+                <strong id="showcase-artwork"></strong>
+              </article>
+            </div>
+            <div class="note-panel">
+              <p id="showcase-note"></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="library" aria-labelledby="library-title">
+        <div class="section-head">
+          <div>
+            <h2 id="library-title">Project Library</h2>
+          </div>
+          <p>
+            Browse the full set of published apps and portfolio concepts in one place.
+          </p>
+        </div>
+        <div class="library-grid" id="library-grid"></div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <div class="section-head">
+          <div>
+            <h2 id="about-title">About Imad Kaoubaa</h2>
+          </div>
+          <p>
+            Imad Kaoubaa builds Android utilities and game concepts under the KestrelNebula Labs
+            name, with an emphasis on readable interfaces and clear product positioning.
+          </p>
+        </div>
+        <div class="resource-grid about-grid">
+          <article class="resource-card">
+            <h3>What I Build</h3>
+            <p>
+              KestrelNebula Labs is where I present Android utilities, conversion tools, scanner
+              workflows, GPS helpers, and arcade-style concepts.
+            </p>
+            <p>
+              Each project is shown with clear visuals, direct language, and the support pages that
+              belong around a public release.
+            </p>
+          </article>
+          <article class="resource-card">
+            <h3>How I Work</h3>
+            <ul class="about-list">
+              <li>
+                <strong>Product framing first</strong>
+                <span>Each app needs a clear use case, not just a name and icon.</span>
+              </li>
+              <li>
+                <strong>Mobile-first clarity</strong>
+                <span>Interfaces should read fast, move smoothly, and remove extra steps.</span>
+              </li>
+              <li>
+                <strong>Release support</strong>
+                <span>Support, privacy, and public links stay aligned with the product.</span>
+              </li>
+            </ul>
+          </article>
+          <article class="resource-card">
+            <h3>Tools And Focus Areas</h3>
+            <div class="stack-list">
+              <span>Android apps</span>
+              <span>Google Play</span>
+              <span>Conversion tools</span>
+              <span>Scanner workflows</span>
+              <span>GPS utilities</span>
+              <span>Arcade concepts</span>
+              <span>Brand identity</span>
+              <span>Public support pages</span>
+            </div>
+            <p>
+              The portfolio focuses on utility products, mobile interfaces, release presentation,
+              and visual direction across experiments and live listings.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="resources" aria-labelledby="resources-title">
+        <div class="section-head">
+          <div>
+            <h2 id="resources-title">Publishing Resources</h2>
+          </div>
+          <p>
+            These links keep the public website aligned with store, policy, and monetization
+            requirements.
+          </p>
+        </div>
+        <div class="resource-grid">
+          <article class="resource-card">
+            <h3>Privacy Policy</h3>
+            <p>
+              Public privacy information is available on a stable URL and should stay aligned with
+              Google Play disclosures and any app-specific privacy requirements.
+            </p>
+            <a class="button secondary" href="/privacy.html">Open privacy page</a>
+          </article>
+          <article class="resource-card">
+            <h3>AdMob Verification</h3>
+            <p>
+              The site root now exposes an `app-ads.txt` file so AdMob can verify authorized
+              sellers from the same developer website domain used in your Play listings.
+            </p>
+            <a class="button secondary" href="/app-ads.txt">Open app-ads.txt</a>
+          </article>
+          <article class="resource-card">
+            <h3>Brand Identity</h3>
+            <p>
+              The homepage, social previews, favicon set, and structured metadata all use the same
+              KestrelNebula Labs branding assets for a more consistent public presence.
+            </p>
+            <a class="button secondary" href="https://github.com/imadimad1996" target="_blank" rel="noreferrer noopener">View GitHub profile</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="support" aria-labelledby="support-title">
+        <div class="section-head">
+          <div>
+            <h2 id="support-title">Support And Contact</h2>
+          </div>
+          <p>
+            Use these details for support, privacy, or publishing questions related to any project
+            on this site.
+          </p>
+        </div>
+
+        <div class="support-layout">
+          <article class="support-panel">
+            <h3>Public Contact Details</h3>
+            <ul class="contact-list">
+              <li>
+                <strong>Owner</strong>
+                <span>Imad Kaoubaa</span>
+              </li>
+              <li>
+                <strong>Email</strong>
+                <span><a href="mailto:imadazizimad@gmail.com">imadazizimad@gmail.com</a></span>
+              </li>
+              <li>
+                <strong>Website</strong>
+                <span><a href="https://imadimad1996.github.io/">imadimad1996.github.io</a></span>
+              </li>
+              <li>
+                <strong>GitHub</strong>
+                <span><a href="https://github.com/imadimad1996" target="_blank" rel="noreferrer noopener">github.com/imadimad1996</a></span>
+              </li>
+              <li>
+                <strong>Privacy</strong>
+                <span><a href="/privacy.html">/privacy.html</a></span>
+              </li>
+            </ul>
+            <div class="hero-actions">
+              <a class="button primary" href="mailto:imadazizimad@gmail.com?subject=KestrelNebula%20Labs%20Support">Email support</a>
+              <a class="button secondary" href="/privacy.html">Privacy policy</a>
+            </div>
+          </article>
+
+          <article class="support-panel">
+            <h3>What To Include In A Support Request</h3>
+            <p>
+              Keep support requests structured so issues can be identified faster across multiple
+              apps and release tracks.
+            </p>
+            <ul class="support-list">
+              <li>
+                <strong>App name</strong>
+                <span>Tell us exactly which app, game, or concept release your message is about.</span>
+              </li>
+              <li>
+                <strong>Device details</strong>
+                <span>Include the Android version, device model, and a short summary of the issue.</span>
+              </li>
+              <li>
+                <strong>Conversion or scanner issues</strong>
+                <span>When relevant, mention the file type, export format, or workflow step involved.</span>
+              </li>
+              <li>
+                <strong>Privacy or deletion request</strong>
+                <span>Include the details needed to identify the app or account involved.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span>© 2026 KestrelNebula Labs by Imad Kaoubaa</span>
+        <span>Android portfolio, public resources, and support links</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const APP_PORTFOLIO = [
+      {
+        slug: "bounova",
+        name: "BOUNOVA",
+        playUrl: "https://play.google.com/store/apps/details?id=labs.KestrelNebula.bounouva",
+        category: "Arcade concept",
+        format: "Game prototype",
+        focus: "Explosive timing and visual punch",
+        status: "Store-linked concept",
+        artwork: "Key artwork",
+        image: "/assets/apps/bounova.webp",
+        accent: "rgba(120, 105, 255, 0.26)",
+        accentSoft: "rgba(115, 243, 255, 0.14)",
+        summary: "A bold arcade concept with high-energy presentation, sharp movement, and a visual identity designed for fast sessions and instant readability.",
+        note: "Built for quick-session appeal, bold color, and immediate arcade readability."
+      },
+      {
+        slug: "gapdash-ball-reflex",
+        name: "GapDash: Ball Reflex",
+        playUrl: "https://play.google.com/store/apps/details?id=com.tapball.app",
+        category: "Reflex game",
+        format: "Android game",
+        focus: "Precision taps and score chasing",
+        status: "Store-linked game",
+        artwork: "Key artwork",
+        image: "/assets/apps/gapdash-ball-reflex.webp",
+        accent: "rgba(103, 166, 255, 0.24)",
+        accentSoft: "rgba(255, 213, 121, 0.12)",
+        summary: "A clean reflex challenge built around timing, focus, and repeatable short play sessions that are easy to understand and satisfying to replay.",
+        note: "A reflex-focused game built around timing, clean rules, and short replayable sessions."
+      },
+      {
+        slug: "heicflow",
+        name: "HEICFlow: HEIC to JPG/PNG/PDF",
+        playUrl: "https://play.google.com/store/apps/details?id=com.heicflow.heicflow",
+        category: "Conversion utility",
+        format: "Android tool",
+        focus: "Fast file conversion workflows",
+        status: "Store-linked utility",
+        artwork: "Monogram artwork",
+        image: "",
+        initials: "HF",
+        accent: "rgba(115, 243, 255, 0.22)",
+        accentSoft: "rgba(126, 255, 185, 0.12)",
+        summary: "A practical utility focused on converting HEIC images into common formats like JPG, PNG, and PDF with a simpler mobile workflow.",
+        note: "Focused on fast file conversion with a clean, utility-first presentation."
+      },
+      {
+        slug: "livespeed-gps",
+        name: "LiveSpeed GPS",
+        playUrl: "https://play.google.com/store/apps/details?id=com.livespeedgps",
+        category: "GPS utility",
+        format: "Android tool",
+        focus: "Real-time speed visibility",
+        status: "Store-linked utility",
+        artwork: "Key artwork",
+        image: "/assets/apps/livespeed-gps.webp",
+        accent: "rgba(126, 255, 185, 0.22)",
+        accentSoft: "rgba(115, 243, 255, 0.1)",
+        summary: "A GPS utility focused on live speed visibility, quick readability, and a lightweight mobile dashboard.",
+        note: "Built for fast glanceable feedback and straightforward travel use."
+      },
+      {
+        slug: "neonbot-rush",
+        name: "NeonBot Rush",
+        category: "Runner concept",
+        format: "Android game",
+        focus: "Momentum, dodging, and pace",
+        status: "Concept showcase",
+        artwork: "Key artwork",
+        image: "/assets/apps/neonbot-rush.webp",
+        accent: "rgba(115, 243, 255, 0.2)",
+        accentSoft: "rgba(255, 113, 209, 0.14)",
+        summary: "A neon-styled action concept built around quick reaction, forward momentum, and visual clarity for high-speed arcade play.",
+        note: "Presented as a runner concept built on pace, dodging, and neon-styled momentum."
+      },
+      {
+        slug: "plynk",
+        name: "PLYNK",
+        playUrl: "https://play.google.com/store/apps/details?id=labs.kestrelnb.plynk",
+        category: "Abstract concept",
+        format: "Android game",
+        focus: "Minimal form and responsive feel",
+        status: "Store-linked concept",
+        artwork: "Key artwork",
+        image: "/assets/apps/plynk.webp",
+        accent: "rgba(255, 213, 121, 0.18)",
+        accentSoft: "rgba(115, 243, 255, 0.12)",
+        summary: "An abstract mobile game concept built for short sessions, compact interaction, and a clean visual identity.",
+        note: "The project emphasizes minimal form, responsive feel, and fast pickup-and-play rhythm."
+      },
+      {
+        slug: "slynk",
+        name: "SLYNK",
+        playUrl: "https://play.google.com/store/apps/details?id=labs.KestreNebula.slynk",
+        category: "Neon concept",
+        format: "Android game",
+        focus: "Smooth movement and glowing minimalism",
+        status: "Store-linked concept",
+        artwork: "Key artwork",
+        image: "/assets/apps/slynk.webp",
+        accent: "rgba(126, 255, 185, 0.22)",
+        accentSoft: "rgba(115, 243, 255, 0.1)",
+        summary: "A neon game concept built around fluid movement, simple controls, and a crisp glowing visual style.",
+        note: "The presentation leans on smooth motion and a strong mark-led identity."
+      },
+      {
+        slug: "scanelix-scanner-pdf-tools",
+        name: "Scanelix Scanner & PDF Tools",
+        playUrl: "https://play.google.com/store/apps/details?id=labs.kestrelnebula.scanelix",
+        category: "Document utility",
+        format: "Android productivity tool",
+        focus: "Scan, organize, and export",
+        status: "Store-linked utility",
+        artwork: "Key artwork",
+        image: "/assets/apps/scanelix-scanner-pdf-tools.webp",
+        accent: "rgba(115, 243, 255, 0.18)",
+        accentSoft: "rgba(126, 255, 185, 0.12)",
+        summary: "A scanner and PDF toolkit aimed at everyday document workflows such as capture, cleanup, export, and quick mobile sharing.",
+        note: "Positioned as an everyday document tool for scanning, organizing, and exporting files on mobile."
+      },
+      {
+        slug: "skyhold",
+        name: "Skyhold",
+        playUrl: "https://play.google.com/store/apps/details?id=com.skyhold.game",
+        category: "Fantasy concept",
+        format: "Android game",
+        focus: "Atmosphere and world identity",
+        status: "Store-linked concept",
+        artwork: "Key artwork",
+        image: "/assets/apps/skyhold.webp",
+        accent: "rgba(115, 243, 255, 0.18)",
+        accentSoft: "rgba(255, 213, 121, 0.12)",
+        summary: "A fantasy game concept built around atmosphere, world identity, and strong key art.",
+        note: "The portfolio presentation emphasizes mood, setting, and a broader world-driven feel."
+      },
+      {
+        slug: "trashpaws-runner",
+        name: "TrashPaws Runner",
+        playUrl: "https://play.google.com/store/apps/details?id=com.trashpaws.runner",
+        category: "Character runner",
+        format: "Android game",
+        focus: "Charming pacing and replay value",
+        status: "Store-linked game",
+        artwork: "Key artwork",
+        image: "/assets/apps/trashpaws-runner.webp",
+        accent: "rgba(255, 213, 121, 0.2)",
+        accentSoft: "rgba(126, 255, 185, 0.1)",
+        summary: "A playful runner concept with strong character identity and a format that fits quick retries, collectible flow, and lighthearted momentum.",
+        note: "A character-led runner built for quick retries, readable action, and lighthearted energy."
+      },
+      {
+        slug: "vertica",
+        name: "VERTICA",
+        category: "Vertical reflex concept",
+        format: "Android game",
+        focus: "Upward movement and precision",
+        status: "Concept showcase",
+        artwork: "Key artwork",
+        image: "/assets/apps/vertica.webp",
+        accent: "rgba(115, 243, 255, 0.2)",
+        accentSoft: "rgba(255, 99, 160, 0.12)",
+        summary: "A vertical reflex concept built around upward motion, clean movement, and precise timing.",
+        note: "Its presentation centers on speed, readability, and a sharp arcade silhouette."
+      },
+      {
+        slug: "verdara",
+        name: "Verdara",
+        category: "Nature-inspired concept",
+        format: "Android game",
+        focus: "Mood, color, and identity",
+        status: "Concept showcase",
+        artwork: "Key artwork",
+        image: "/assets/apps/verdara.webp",
+        accent: "rgba(126, 255, 185, 0.18)",
+        accentSoft: "rgba(115, 243, 255, 0.12)",
+        summary: "A nature-inspired concept shaped around atmosphere, color, and strong world identity.",
+        note: "The project leans into mood and visual direction as its main differentiator."
+      },
+      {
+        slug: "hyperrift",
+        name: "HyperRift",
+        category: "Sci-fi arcade concept",
+        format: "Android game",
+        focus: "Speed and futuristic energy",
+        status: "Concept showcase",
+        artwork: "Key artwork",
+        image: "/assets/apps/hyperrift.webp",
+        accent: "rgba(255, 96, 221, 0.18)",
+        accentSoft: "rgba(115, 243, 255, 0.12)",
+        summary: "A high-energy sci-fi arcade concept built around speed, portal imagery, and futuristic momentum.",
+        note: "The presentation focuses on fast motion, bright contrast, and modern arcade tone."
+      },
+      {
+        slug: "nova-ship",
+        name: "Nova Ship",
+        category: "Spaceflight concept",
+        format: "Android game",
+        focus: "Ship control and cosmic action",
+        status: "Concept showcase",
+        artwork: "Key artwork",
+        image: "/assets/apps/nova-ship.webp",
+        accent: "rgba(115, 243, 255, 0.18)",
+        accentSoft: "rgba(255, 113, 209, 0.12)",
+        summary: "A space action concept focused on ship control, evasive movement, and fast visual feedback.",
+        note: "The project is framed around cosmic action and an immediately readable spaceflight identity."
+      }
+    ];
+
+    const FEATURED_CASE_STUDY = {
+      slug: "scanelix-scanner-pdf-tools",
+      summary: "Scanelix Scanner & PDF Tools is a document utility focused on turning everyday phone scans into organized, export-ready files.",
+      challenge: "Scanning, cleaning, and exporting documents on mobile often feels split across too many separate steps.",
+      approach: "Scanelix brings capture, organization, and export into one utility flow built for quick everyday use.",
+      proof: "The project is supported here with dedicated artwork, a live Google Play link, and public privacy and support resources."
+    };
+
+    const shell = document.getElementById("showcase-shell");
+    const media = document.getElementById("showcase-media");
+    const nameNode = document.getElementById("showcase-name");
+    const typeNode = document.getElementById("showcase-type");
+    const summaryNode = document.getElementById("showcase-summary");
+    const storeLinkNode = document.getElementById("showcase-store-link");
+    const storeNoteNode = document.getElementById("showcase-link-note");
+    const formatNode = document.getElementById("showcase-format");
+    const focusNode = document.getElementById("showcase-focus");
+    const statusNode = document.getElementById("showcase-status");
+    const artworkNode = document.getElementById("showcase-artwork");
+    const noteNode = document.getElementById("showcase-note");
+    const progressNode = document.getElementById("showcase-progress");
+    const thumbRail = document.getElementById("thumb-rail");
+    const libraryGrid = document.getElementById("library-grid");
+    const proofStrip = document.getElementById("proof-strip");
+    const featuredCaseStudyNode = document.getElementById("featured-case-study");
+    const prevButton = document.getElementById("prev-app");
+    const nextButton = document.getElementById("next-app");
+    const autoplayButton = document.getElementById("toggle-autoplay");
+    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const AUTO_ADVANCE_MS = 3000;
+    const TRANSITION_CLASS_HOLD_MS = 70;
+
+    let activeIndex = 0;
+    let autoAdvanceTimer = 0;
+    let transitionTimer = 0;
+    let userPausedAutoplay = false;
+    let hoverPausedAutoplay = false;
+    let hasInitialThumbRailScroll = false;
+    let showcaseInView = typeof window.IntersectionObserver === "undefined";
+
+    function initialsFromName(name) {
+      return name
+        .split(/[\s:&-]+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part.charAt(0))
+        .join("")
+        .toUpperCase();
+    }
+
+    function renderArtwork(app, eager) {
+      if (app.image) {
+        return (
+          '<div class="showcase-visual">' +
+            '<img src="' + app.image + '" alt="' + app.name + ' artwork" width="1200" height="900"' +
+            (eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"') +
+            " />" +
+          "</div>"
+        );
+      }
+
+      return (
+        '<div class="showcase-visual">' +
+          '<div class="showcase-placeholder">' +
+            '<div class="placeholder-mark">' + (app.initials || initialsFromName(app.name)) + "</div>" +
+          "</div>" +
+        "</div>"
+      );
+    }
+
+    function renderThumbArtwork(app) {
+      if (app.image) {
+        return '<img src="' + app.image + '" alt="" loading="lazy" decoding="async" width="240" height="180" />';
+      }
+
+      return '<div class="thumb-placeholder">' + (app.initials || initialsFromName(app.name)) + "</div>";
+    }
+
+    function renderLibraryArtwork(app) {
+      if (app.image) {
+        return '<img src="' + app.image + '" alt="' + app.name + ' artwork" loading="lazy" decoding="async" width="640" height="480" />';
+      }
+
+      return '<div class="library-placeholder">' + (app.initials || initialsFromName(app.name)) + "</div>";
+    }
+
+    function createProofItems() {
+      const utilityCount = APP_PORTFOLIO.filter((app) => {
+        return /(utility|productivity|tool)/i.test(app.category + " " + app.format);
+      }).length;
+      const livePlayCount = APP_PORTFOLIO.filter((app) => app.playUrl).length;
+
+      return [
+        {
+          label: "Portfolio",
+          value: String(APP_PORTFOLIO.length),
+          detail: "app entries shown across the homepage showcase and project library"
+        },
+        {
+          label: "Live links",
+          value: String(livePlayCount),
+          detail: "projects connected to public Google Play pages from this site"
+        },
+        {
+          label: "Utility builds",
+          value: String(utilityCount),
+          detail: "tools focused on conversion, scanning, productivity, and GPS-oriented use cases"
+        },
+        {
+          label: "Game concepts",
+          value: String(APP_PORTFOLIO.length - utilityCount),
+          detail: "arcade, runner, sci-fi, and world-driven entries shown with portfolio artwork"
+        }
+      ];
+    }
+
+    function renderProofItem(item) {
+      return (
+        '<article class="signal-card">' +
+          '<span class="signal-label">' + item.label + "</span>" +
+          "<strong>" + item.value + "</strong>" +
+          '<p class="signal-detail">' + item.detail + "</p>" +
+        "</article>"
+      );
+    }
+
+    function renderFeaturedArtwork(app) {
+      const visual = app.image
+        ? '<img src="' + app.image + '" alt="' + app.name + ' artwork" width="1200" height="900" loading="eager" decoding="async" />'
+        : '<div class="featured-placeholder"><div class="placeholder-mark">' + (app.initials || initialsFromName(app.name)) + "</div></div>";
+
+      return (
+        '<div class="featured-visual">' +
+          visual +
+          '<div class="featured-overlay">' +
+            '<div class="showcase-badges">' +
+              '<span class="badge">' + app.category + "</span>" +
+              '<span class="badge">' + app.format + "</span>" +
+            "</div>" +
+            '<span class="badge">Featured build</span>' +
+          "</div>" +
+        "</div>"
+      );
+    }
+
+    function renderFeaturedCaseStudy(app, appIndex) {
+      return (
+        renderFeaturedArtwork(app) +
+        '<article class="featured-copy">' +
+          '<p class="featured-kicker">Featured Utility</p>' +
+          "<h3>" + app.name + "</h3>" +
+          '<p class="featured-summary">' + FEATURED_CASE_STUDY.summary + "</p>" +
+          '<div class="featured-meta">' +
+            '<article class="featured-stat">' +
+              "<span>Positioning</span>" +
+              "<strong>Utility-first product presentation with a clear everyday use case.</strong>" +
+            "</article>" +
+            '<article class="featured-stat">' +
+              "<span>Use case</span>" +
+              "<strong>Scanning, organizing, and exporting documents directly from mobile.</strong>" +
+            "</article>" +
+            '<article class="featured-stat">' +
+              "<span>Release support</span>" +
+              "<strong>Google Play, privacy, and support links are already connected on the site.</strong>" +
+            "</article>" +
+          "</div>" +
+          '<div class="featured-points">' +
+            '<article class="featured-point">' +
+              "<strong>Use case</strong>" +
+              "<p>" + FEATURED_CASE_STUDY.challenge + "</p>" +
+            "</article>" +
+            '<article class="featured-point">' +
+              "<strong>Product direction</strong>" +
+              "<p>" + FEATURED_CASE_STUDY.approach + "</p>" +
+            "</article>" +
+            '<article class="featured-point">' +
+              "<strong>Release support</strong>" +
+              "<p>" + FEATURED_CASE_STUDY.proof + "</p>" +
+            "</article>" +
+          "</div>" +
+          '<div class="featured-links">' +
+            (app.playUrl
+              ? '<a class="button primary" href="' + app.playUrl + '" target="_blank" rel="noreferrer noopener" aria-label="Open ' + app.name + ' on Google Play">Open on Google Play</a>'
+              : "") +
+            '<a class="button secondary" href="#showcase" data-open-app="' + appIndex + '">Open in app showcase</a>' +
+          "</div>" +
+        "</article>"
+      );
+    }
+
+    function renderShowcaseMedia(app) {
+      const content =
+        renderArtwork(app, true) +
+        '<div class="showcase-overlay">' +
+          '<div>' +
+            '<div class="showcase-badges">' +
+              '<span class="badge">' + app.category + "</span>" +
+              '<span class="badge">' + app.format + "</span>" +
+            "</div>" +
+          "</div>" +
+          '<div class="badge">' + app.artwork + "</div>" +
+        "</div>";
+
+      if (!app.playUrl) {
+        return content;
+      }
+
+      return (
+        '<a class="showcase-preview-link" href="' + app.playUrl + '" target="_blank" rel="noreferrer noopener" aria-label="Get ' + app.name + ' on Google Play">' +
+          content +
+          '<span class="showcase-preview-pill">Google Play</span>' +
+        "</a>"
+      );
+    }
+
+    function clearAutoAdvanceTimer() {
+      if (autoAdvanceTimer) {
+        window.clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = 0;
+      }
+    }
+
+    function clearTransitionClassTimer() {
+      if (transitionTimer) {
+        window.clearTimeout(transitionTimer);
+        transitionTimer = 0;
+      }
+    }
+
+    function shouldAutoAdvance() {
+      return showcaseInView &&
+        !reducedMotionQuery.matches &&
+        !document.hidden &&
+        !userPausedAutoplay &&
+        !hoverPausedAutoplay;
+    }
+
+    function updateAutoplayButton() {
+      const autoplayActive = !userPausedAutoplay && !reducedMotionQuery.matches;
+
+      autoplayButton.disabled = reducedMotionQuery.matches;
+      autoplayButton.textContent = autoplayActive ? "Pause" : "Play";
+      autoplayButton.setAttribute("aria-pressed", autoplayActive ? "true" : "false");
+      autoplayButton.setAttribute(
+        "aria-label",
+        autoplayActive ? "Pause automatic showcase" : "Resume automatic showcase"
+      );
+    }
+
+    function scheduleAutoAdvance() {
+      clearAutoAdvanceTimer();
+      updateAutoplayButton();
+
+      if (!shouldAutoAdvance()) {
+        return;
+      }
+
+      autoAdvanceTimer = window.setTimeout(() => {
+        setActive(activeIndex + 1);
+      }, AUTO_ADVANCE_MS);
+    }
+
+    function syncTransitionState(immediate) {
+      clearTransitionClassTimer();
+
+      if (immediate) {
+        media.classList.remove("is-transitioning");
+        return;
+      }
+
+      media.classList.add("is-transitioning");
+      transitionTimer = window.setTimeout(() => {
+        media.classList.remove("is-transitioning");
+        transitionTimer = 0;
+      }, TRANSITION_CLASS_HOLD_MS);
+    }
+
+    function scrollThumbRailToActiveThumb(activeThumb, behavior) {
+      const targetCenter = activeThumb.offsetLeft + activeThumb.offsetWidth / 2;
+      const railCenter = thumbRail.clientWidth / 2;
+      const maxScrollLeft = Math.max(thumbRail.scrollWidth - thumbRail.clientWidth, 0);
+      const nextScrollLeft = Math.min(Math.max(targetCenter - railCenter, 0), maxScrollLeft);
+
+      thumbRail.scrollTo({
+        left: nextScrollLeft,
+        behavior
+      });
+    }
+
+    function setActive(index, options = {}) {
+      const immediate = options.immediate === true;
+      const shouldAutoScrollThumbRail = options.autoScrollThumbRail === true && !hasInitialThumbRailScroll;
+      activeIndex = (index + APP_PORTFOLIO.length) % APP_PORTFOLIO.length;
+      const app = APP_PORTFOLIO[activeIndex];
+
+      shell.style.setProperty("--spotlight", app.accent);
+      shell.style.setProperty("--spotlight-soft", app.accentSoft);
+      syncTransitionState(immediate);
+
+      media.innerHTML = renderShowcaseMedia(app);
+
+      typeNode.textContent = app.category;
+      nameNode.textContent = app.name;
+      summaryNode.textContent = app.summary;
+      if (app.playUrl) {
+        storeLinkNode.hidden = false;
+        storeLinkNode.href = app.playUrl;
+        storeLinkNode.setAttribute("aria-label", "Get " + app.name + " on Google Play");
+        storeNoteNode.textContent = "Preview image opens the Google Play listing in a new tab.";
+      } else {
+        storeLinkNode.hidden = true;
+        storeLinkNode.removeAttribute("href");
+        storeLinkNode.removeAttribute("aria-label");
+        storeNoteNode.textContent = "Portfolio preview available on this site.";
+      }
+      formatNode.textContent = app.format;
+      focusNode.textContent = app.focus;
+      statusNode.textContent = app.status;
+      artworkNode.textContent = app.artwork;
+      noteNode.textContent = app.note;
+      progressNode.textContent = String(activeIndex + 1) + " / " + String(APP_PORTFOLIO.length);
+
+      Array.from(thumbRail.querySelectorAll(".thumb")).forEach((button, buttonIndex) => {
+        button.setAttribute("aria-pressed", buttonIndex === activeIndex ? "true" : "false");
+      });
+
+      const activeThumb = thumbRail.querySelector('[data-index="' + activeIndex + '"]');
+      if (activeThumb && shouldAutoScrollThumbRail) {
+        scrollThumbRailToActiveThumb(activeThumb, "smooth");
+        hasInitialThumbRailScroll = true;
+      }
+
+      scheduleAutoAdvance();
+    }
+
+    thumbRail.innerHTML = APP_PORTFOLIO.map((app, index) => {
+      return (
+        '<button class="thumb" type="button" data-index="' + index + '" aria-pressed="false" aria-label="Show ' + app.name + '">' +
+          renderThumbArtwork(app) +
+          "<span>" + app.name + "</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    proofStrip.innerHTML = createProofItems().map(renderProofItem).join("");
+
+    const featuredAppIndex = APP_PORTFOLIO.findIndex((app) => app.slug === FEATURED_CASE_STUDY.slug);
+    const resolvedFeaturedAppIndex = featuredAppIndex === -1 ? 0 : featuredAppIndex;
+    featuredCaseStudyNode.innerHTML = renderFeaturedCaseStudy(APP_PORTFOLIO[resolvedFeaturedAppIndex], resolvedFeaturedAppIndex);
+
+    libraryGrid.innerHTML = APP_PORTFOLIO.map((app, index) => {
+      return (
+        '<article class="library-card">' +
+          '<div class="library-media">' + renderLibraryArtwork(app) + "</div>" +
+          '<div class="library-head">' +
+            "<div>" +
+              '<div class="library-type">' + app.category + "</div>" +
+              "<h4>" + app.name + "</h4>" +
+            "</div>" +
+            '<span class="library-tag">' + app.format + "</span>" +
+          "</div>" +
+          "<p>" + app.summary + "</p>" +
+          '<div class="library-actions">' +
+            '<span class="library-tag">' + app.artwork + "</span>" +
+            '<div class="library-links">' +
+              (app.playUrl
+                ? '<a class="ghost-link" href="' + app.playUrl + '" target="_blank" rel="noreferrer noopener" aria-label="Get ' + app.name + ' on Google Play">Get on Google Play</a>'
+                : "") +
+              '<a class="ghost-link" href="#showcase" data-open-app="' + index + '">View in showcase</a>' +
+            "</div>" +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+
+    thumbRail.addEventListener("click", (event) => {
+      const target = event.target.closest(".thumb");
+      if (!target) {
+        return;
+      }
+      setActive(Number(target.dataset.index));
+    });
+
+    featuredCaseStudyNode.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-open-app]");
+      if (!target) {
+        return;
+      }
+      setActive(Number(target.dataset.openApp));
+    });
+
+    libraryGrid.addEventListener("click", (event) => {
+      const target = event.target.closest("[data-open-app]");
+      if (!target) {
+        return;
+      }
+      setActive(Number(target.dataset.openApp));
+    });
+
+    prevButton.addEventListener("click", () => setActive(activeIndex - 1));
+    nextButton.addEventListener("click", () => setActive(activeIndex + 1));
+    autoplayButton.addEventListener("click", () => {
+      userPausedAutoplay = !userPausedAutoplay;
+      scheduleAutoAdvance();
+    });
+
+    shell.addEventListener("mouseenter", () => {
+      hoverPausedAutoplay = true;
+      scheduleAutoAdvance();
+    });
+
+    shell.addEventListener("mouseleave", () => {
+      hoverPausedAutoplay = false;
+      scheduleAutoAdvance();
+    });
+
+    if (typeof window.IntersectionObserver !== "undefined") {
+      const showcaseObserver = new window.IntersectionObserver((entries) => {
+        const [entry] = entries;
+        showcaseInView = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+        scheduleAutoAdvance();
+      }, {
+        threshold: [0, 0.35, 0.6]
+      });
+
+      showcaseObserver.observe(shell);
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft") {
+        setActive(activeIndex - 1);
+      }
+      if (event.key === "ArrowRight") {
+        setActive(activeIndex + 1);
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      scheduleAutoAdvance();
+    });
+
+    reducedMotionQuery.addEventListener("change", () => {
+      if (reducedMotionQuery.matches) {
+        clearAutoAdvanceTimer();
+      }
+
+      updateAutoplayButton();
+      scheduleAutoAdvance();
+    });
+
+    updateAutoplayButton();
+    setActive(1, { immediate: true, autoScrollThumbRail: true });
+  </script>
+</body>
+</html>
